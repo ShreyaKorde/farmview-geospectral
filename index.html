@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FarmView GeoSpectral | Satellite & NDVI Crop Health Dashboard</title>
+  <!-- External CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="header">
+    <h1>FarmView GeoSpectral <span class="badge">NDVI & Remote Sensing UI</span></h1>
+    <div class="coords">Region: Vidarbha Agricultural Belt (20.74° N, 78.60° E)</div>
+  </header>
+
+  <!-- Pure CSS Spectral Layer Radio Controls -->
+  <input type="radio" name="spectral" id="layer-rgb" checked>
+  <input type="radio" name="spectral" id="layer-ndvi">
+  <input type="radio" name="spectral" id="layer-water">
+
+  <!-- Main Dashboard Grid -->
+  <div class="dashboard">
+
+    <!-- Left Sidebar Controls -->
+    <aside class="sidebar">
+      <h2>Spectral Bands</h2>
+
+      <label class="layer-btn" for="layer-rgb">
+        True Color (RGB)
+        <span>Natural optical satellite composite</span>
+      </label>
+
+      <label class="layer-btn" for="layer-ndvi">
+        NDVI Vegetation Health
+        <span>Chlorophyll density & crop vigor</span>
+      </label>
+
+      <label class="layer-btn" for="layer-water">
+        NDWI Water & Moisture
+        <span>Surface water & soil moisture mask</span>
+      </label>
+
+      <div class="legend">
+        <div class="legend-title">NDVI Index Scale</div>
+        <div class="legend-bar"></div>
+        <div class="legend-labels">
+          <span>-1.0 (Water/Barren)</span>
+          <span>0.0</span>
+          <span>+1.0 (Dense Crop)</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Map & Bento Metrics Area -->
+    <main class="main-area">
+      <div class="map-card">
+        <div class="map-canvas">
+          <!-- Vector Satellite Terrain & Crop Parcels -->
+          <svg viewBox="0 0 800 350" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+            <rect width="800" height="350" fill="#1e3a2f"/>
+            <!-- Agricultural Plots -->
+            <polygon points="0,0 320,0 260,180 0,150" fill="#2d6a4f"/>
+            <polygon points="320,0 600,0 540,160 260,180" fill="#40916c"/>
+            <polygon points="600,0 800,0 800,210 540,160" fill="#52b788"/>
+            <polygon points="0,150 260,180 210,350 0,350" fill="#74c69d"/>
+            <polygon points="260,180 540,160 610,350 210,350" fill="#1b4332"/>
+            <polygon points="540,160 800,210 800,350 610,350" fill="#95d5b2"/>
+            <!-- River / Canal Path -->
+            <path d="M 0,240 Q 250,210 450,260 T 800,230" fill="none" stroke="#0284c7" stroke-width="18" opacity="0.85"/>
+            <!-- Coordinate Grid Overlay -->
+            <g stroke="#ffffff" stroke-opacity="0.12" stroke-width="1">
+              <line x1="200" y1="0" x2="200" y2="350"/>
+              <line x1="400" y1="0" x2="400" y2="350"/>
+              <line x1="600" y1="0" x2="600" y2="350"/>
+              <line x1="0" y1="175" x2="800" y2="175"/>
+            </g>
+          </svg>
+          <div class="map-overlay">Resolution: 10m/px · Sentinel-2 Simulated Layer</div>
+        </div>
+      </div>
+
+      <!-- Bento Summary Cards -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="label">Mean NDVI Score</div>
+          <div class="value">0.74</div>
+          <div class="sub">+6.2% vs. last month</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Healthy Crop Cover</div>
+          <div class="value">82.4%</div>
+          <div class="sub">14,250 hectares monitored</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Surface Moisture</div>
+          <div class="value">Optimal</div>
+          <div class="sub">Zero drought stress alerts</div>
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+</body>
+</html>

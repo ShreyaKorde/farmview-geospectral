@@ -1,0 +1,12 @@
+# FarmView GeoSpectral | Satellite & NDVI Crop Health Dashboard
+
+A responsive geospatial visualization interface built with pure **HTML5** and external **CSS3** (`style.css`), inspired by remote-sensing workflows for regional agricultural monitoring.
+
+## Key Features
+- **Zero-JavaScript Spectral Layer Toggles:** Uses pure CSS `:checked` state selectors to switch between True Color (RGB), NDVI Vegetation Health, and NDWI Water/Moisture views.
+- **Responsive CSS Grid & Flexbox Layout:** Bento-style summary cards and sidebar controls that automatically stack cleanly on mobile devices.
+- **Lightweight Vector Map Rendering:** Built-in SVG crop parcel and waterway mapping with zero external dataset dependencies.
+
+## How to Run Locally
+1. Clone or download this repository.
+2. Open `index.html` directly in any web browser, or run `python -m http.server 8000` in the project folder and visit `http://localhost:8000`.
